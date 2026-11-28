@@ -10,12 +10,54 @@ from pages.simulation_lab import show as show_simulation_lab
 from pages.volatility_lab import show as show_volatility_lab
 from pages.regime_detection import show as show_regime_detection
 from pages.forecast_evaluation import show as show_forecast_evaluation
-from pages.research_insights import show as show_research_insights
+
 
 # -----------------------------
 # APP CONFIGURATION
 # -----------------------------
 setup_app()
+
+# SIDEBAR TOGGLE
+if "sidebar_open" not in st.session_state:
+    st.session_state["sidebar_open"] = False
+
+toggle_label = (
+    "✕  Close Menu"
+    if st.session_state["sidebar_open"]
+    else "☰  Open Menu"
+)
+
+if st.button(toggle_label, key="sidebar_toggle"):
+    st.session_state["sidebar_open"] = not st.session_state["sidebar_open"]
+    st.rerun()
+
+if st.session_state["sidebar_open"]:
+    st.markdown("""
+    <style>
+    section[data-testid="stSidebar"] {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 300px !important;
+        min-width: 300px !important;
+        max-width: 300px !important;
+        transform: translateX(0) !important;
+        position: relative !important;
+        flex-shrink: 0 !important;
+    }
+    section[data-testid="stSidebar"] > div {
+        width: 300px !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+else:
+    st.markdown("""
+    <style>
+    section[data-testid="stSidebar"] {
+        display: none !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
 st.markdown("""
 <style>
@@ -82,6 +124,4 @@ elif page == "Regime Detection":
 elif page == "Forecast Evaluation":
     show_forecast_evaluation()
 
-else:
-    show_research_insights()
 

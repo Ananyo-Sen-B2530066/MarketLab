@@ -7,7 +7,7 @@ def setup_app():
         page_title="MarketLab",
         page_icon="📈",
         layout="wide",
-        initial_sidebar_state="expanded"
+        initial_sidebar_state="collapsed"
     )
 
     st.markdown("""
@@ -431,17 +431,6 @@ def setup_app():
         [data-testid="stMetric"] {
             padding: 13px 15px;
         }
-    }
-
-    /* FORCE SIDEBAR VISIBILITY */
-    section[data-testid="stSidebar"] {
-        display: block !important;
-        visibility: visible !important;
-        min-width: 300px !important;
-        width: 300px !important;
-        flex-shrink: 0 !important;
-        transform: none !important;
-        opacity: 1 !important;
     }
 
     /* PREMIUM KPI CARDS */

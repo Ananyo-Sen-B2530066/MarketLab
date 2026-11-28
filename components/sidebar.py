@@ -35,8 +35,7 @@ def render_sidebar():
             "Simulation Lab",
             "Volatility Lab",
             "Regime Detection",
-            "Forecast Evaluation",
-            "Research Insights"
+            "Forecast Evaluation"
         ]
     )
 
